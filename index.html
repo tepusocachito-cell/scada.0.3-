@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCADA LOGIN</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="login-body">
+  <div class="login-container">
+
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <h1>SCADA ILUMINACIÓN</h1>
+        <p>Estadio Casimiro Sotelo</p>
+      </div>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Usuario</label>
+        <div class="input-box">
+          <i class="fa fa-user"></i>
+          <input type="text" id="usuario" placeholder="Ingrese usuario">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <div class="input-box">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="password" placeholder="Ingrese contraseña">
+        </div>
+      </div>
+      <button type="submit" class="login-btn">
+        <i class="fa fa-right-to-bracket"></i> INGRESAR
+      </button>
+    </form>
+
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!usuario || !password) {
+        alert("Complete usuario y contraseña.");
+        return;
+      }
+
+      localStorage.setItem("scada_login", "true");
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>

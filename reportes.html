@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SCADA - Reportes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <div class="logo-icon">⚡</div>
+
+            <div>
+                <h2>SCADA ILUMINACIÓN</h2>
+                <span>Estadio Casimiro Sotelo</span>
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="reportes.html">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Reportes
+                </a>
+            </li>
+
+            <li>
+                <a href="tutorial.html">
+                    <i class="fa-solid fa-video"></i>
+                    Tutorial
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+
+        <div class="report-header">
+
+            <div>
+
+                <h1>
+                    <i class="fa-solid fa-file-chart-column"></i>
+                    Gestión de Reportes
+                </h1>
+
+                <p>
+                    Registro y consulta de incidencias, eventos y observaciones
+                    del sistema de iluminación del Estadio Casimiro Sotelo.
+                </p>
+
+            </div>
+
+            <div class="header-badge">
+                <i class="fa-solid fa-chart-line"></i>
+                Sistema SCADA
+            </div>
+
+        </div>
+
+        <!-- NUEVO REPORTE -->
+
+        <div class="card report-card">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                Crear Nuevo Reporte
+
+            </div>
+
+            <div class="report-form">
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-heading"></i>
+                        Título del Reporte
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportTitle"
+                        placeholder="Ej: Falla en Torre Norte">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-comment"></i>
+                        Observaciones
+                    </label>
+
+                    <textarea
+                        id="reportComment"
+                        placeholder="Ingrese una descripción detallada..."></textarea>
+
+                </div>
+
+                <button
+                    class="save-report-btn"
+                    onclick="saveReport()">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Guardar Reporte
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORIAL -->
+
+        <div class="card report-card saved-reports">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                Historial de Reportes
+
+            </div>
+
+            <div id="reportsList">
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-file-circle-plus"></i>
+
+                    <h3>No existen reportes registrados</h3>
+
+                    <p>
+                        Los reportes guardados aparecerán en esta sección.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
